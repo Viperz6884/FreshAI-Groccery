@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshAI Grocery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>FreshAI Grocery</h1>
+    <div class="nav-actions">
+      <span id="user-label">Guest</span>
+      <button id="auth-nav-btn" onclick="toggleSection('auth-modal')">Sign In / Up</button>
+      <button id="signout-btn" class="secondary hidden" onclick="signOutUser()">Sign Out</button>
+      <button onclick="toggleSection('cart-drawer'); loadCart();">Cart (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Fresh Groceries</h2>
+      <div id="product-grid" class="grid"></div>
+    </section>
+
+    <!-- Auth Modal (Firebase Auth + Email Verification) -->
+    <div id="auth-modal" class="modal hidden">
+      <div class="card">
+        <h3>Account (Firebase Auth)</h3>
+        <div id="auth-status" class="auth-status hidden"></div>
+        <input id="auth-name" placeholder="Full Name (for Sign Up)" />
+        <input id="auth-email" type="email" placeholder="Email" />
+        <input id="auth-pass" type="password" placeholder="Password (min 6 chars)" />
+        <div class="row">
+          <button onclick="auth('signin')">Sign In</button>
+          <button onclick="auth('signup')">Sign Up</button>
+          <button class="secondary" onclick="toggleSection('auth-modal')">Close</button>
+        </div>
+        <div id="verify-actions" class="verify-actions hidden">
+          <button onclick="resendVerification()">Resend Verification Email</button>
+          <button class="secondary" onclick="refreshVerification()">I've Verified — Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart & Delivery Drawer -->
+    <div id="cart-drawer" class="drawer hidden">
+      <div class="row space-between">
+        <h3>Your Cart & Delivery</h3>
+        <button class="secondary" onclick="toggleSection('cart-drawer')">X</button>
+      </div>
+      <div id="cart-items"></div>
+      <div id="cart-summary" class="summary"></div>
+      <hr />
+      <h4>Delivery Address</h4>
+      <select id="address-select"></select>
+      <details>
+        <summary>+ Add New Address</summary>
+        <input id="addr-label" placeholder="Label (Home/Work)" />
+        <input id="addr-street" placeholder="Street Address" />
+        <input id="addr-city" placeholder="City" />
+        <input id="addr-zip" placeholder="Postal Code" />
+        <button onclick="saveAddress()">Save Address</button>
+      </details>
+      <button class="primary full" onclick="placeOrder()">Place Order</button>
+    </div>
+
+    <!-- Floating Chat Ball Icon -->
+    <button id="chat-ball" class="chat-ball" onclick="openChatbot(event)" title="Open AI Shopping Assistant" aria-label="Open AI Shopping Assistant">
+      <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" fill="#ffffff" opacity="0.18" />
+        <path d="M18 24 C18 18 46 18 46 24 L46 38 C46 44 36 44 30 44 L20 50 L22 42 C19 40 18 39 18 38 Z" fill="#ffffff" />
+        <circle cx="26" cy="31" r="2.6" fill="#1b6b45" />
+        <circle cx="32" cy="31" r="2.6" fill="#1b6b45" />
+        <circle cx="38" cy="31" r="2.6" fill="#1b6b45" />
+      </svg>
+    </button>
+
+    <!-- AI Shopping Chatbot -->
+    <div id="chatbot-box" class="chatbot hidden">
+      <div class="chat-header">AI Shopping Assistant</div>
+      <div id="chat-messages" class="chat-messages">
+        <div class="bot-msg">Ask me anything! Try: <em>"Give me products with rating 4.5 and price under 1500"</em></div>
+      </div>
+      <div class="chat-input">
+        <input id="chat-text" placeholder="Ask for groceries..." onkeypress="if(event.key==='Enter') sendChat()" />
+        <button onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
