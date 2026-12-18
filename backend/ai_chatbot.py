@@ -6,6 +6,7 @@ from .models import Product
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODEL = "openai/gpt-oss-20b"
+ALLOWED_SEARCH_KEYS = {"keyword", "category", "min_rating", "max_price", "min_price"}
 
 SEARCH_PRODUCTS_TOOL = {
     "type": "function",
@@ -126,8 +127,13 @@ def ask_shopping_assistant(user_message: str, db: Session) -> dict:
         messages.append(assistant_msg)
         for tc in assistant_msg["tool_calls"]:
             if tc.get("function", {}).get("name") == "search_products":
-                args = json.loads(tc["function"].get("arguments") or "{}")
-                result = search_products(**args)
+                try:
+                    raw_args = json.loads(tc["function"].get("arguments") or "{}")
+                    safe_args = {k: v for k, v in raw_args.items() if k in ALLOWED_SEARCH_KEYS}
+                except (json.JSONDecodeError, AttributeError):
+                    safe_args = {}
+
+                result = search_products(**safe_args)
                 messages.append(
                     {
                         "role": "tool",

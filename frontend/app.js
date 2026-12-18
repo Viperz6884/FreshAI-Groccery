@@ -9,8 +9,24 @@ import {
   onAuthStateChanged,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+
+const configRes = await fetch("/api/config");
+if (!configRes.ok) {
+  throw new Error("Failed to load public app configuration.");
+}
+const { firebaseApiKey } = await configRes.json();
+
 const firebaseConfig = {
-  apiKey: "AIzaSyDVPNgplPPeW7BC9e3E-V0d36Cm3650nyY",
+  apiKey: firebaseApiKey,
   authDomain: "ai-ecommarce.firebaseapp.com",
   projectId: "ai-ecommarce",
   storageBucket: "ai-ecommarce.firebasestorage.app",
@@ -165,11 +181,15 @@ async function signOutUser() {
 
 async function addToCart(productId) {
   if (!token) return toggleSection("auth-modal");
-  await fetch("/api/cart/add", {
+  const res = await fetch("/api/cart/add", {
     method: "POST",
     headers: headers(),
     body: JSON.stringify({ product_id: productId, quantity: 1 }),
   });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    return alert(data.detail || "Could not add item to cart.");
+  }
   loadCart();
 }
 
@@ -214,13 +234,29 @@ async function loadCart() {
 }
 
 async function saveAddress() {
-  const body = {
-    label: document.getElementById("addr-label").value || "Home",
-    street: document.getElementById("addr-street").value,
-    city: document.getElementById("addr-city").value,
-    postal_code: document.getElementById("addr-zip").value,
-  };
-  await fetch("/api/addresses", { method: "POST", headers: headers(), body: JSON.stringify(body) });
+  const label = document.getElementById("addr-label").value.trim() || "Home";
+  const street = document.getElementById("addr-street").value.trim();
+  const city = document.getElementById("addr-city").value.trim();
+  const postal_code = document.getElementById("addr-zip").value.trim();
+
+  if (!street || !city || !postal_code) {
+    return alert("Please fill in street, city, and postal code.");
+  }
+
+  const res = await fetch("/api/addresses", {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify({ label, street, city, postal_code }),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    return alert(data.detail || "Failed to save address.");
+  }
+
+  document.getElementById("addr-label").value = "";
+  document.getElementById("addr-street").value = "";
+  document.getElementById("addr-city").value = "";
+  document.getElementById("addr-zip").value = "";
   loadCart();
 }
 
@@ -242,33 +278,55 @@ async function sendChat() {
   const input = document.getElementById("chat-text");
   const msg = input.value.trim();
   if (!msg) return;
-  input.value = "";
 
+  if (!token) {
+    toggleSection("auth-modal");
+    return;
+  }
+
+  input.value = "";
   const box = document.getElementById("chat-messages");
-  box.innerHTML += `<div class="user-msg">${msg}</div>`;
+  box.innerHTML += `<div class="user-msg">${escapeHtml(msg)}</div>`;
+
+  const loadingEl = document.createElement("div");
+  loadingEl.className = "bot-msg";
+  loadingEl.textContent = "Thinking...";
+  box.appendChild(loadingEl);
   box.scrollTop = box.scrollHeight;
 
-  const res = await fetch("/api/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message: msg }),
-  });
-  const data = await res.json();
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({ message: msg }),
+    });
+    const data = await res.json();
+    loadingEl.remove();
 
-  const productCards = (data.products || [])
-    .map(
-      (p) => `
-      <div class="chat-product">
-        <div class="row">
-          <img class="chat-product-img" src="${p.image_url || ""}" alt="${p.name}" />
-          <span><b>${p.name}</b><br>₹${p.price.toFixed(0)} • ★ ${p.rating}</span>
-        </div>
-        <button onclick="addToCart(${p.id})">+ Cart</button>
-      </div>`
-    )
-    .join("");
+    if (!res.ok) {
+      box.innerHTML += `<div class="bot-msg">${escapeHtml(data.detail || "Please sign in first.")}</div>`;
+      box.scrollTop = box.scrollHeight;
+      return;
+    }
 
-  box.innerHTML += `<div class="bot-msg">${data.reply}${productCards}</div>`;
+    const productCards = (data.products || [])
+      .map(
+        (p) => `
+        <div class="chat-product">
+          <div class="row">
+            <img class="chat-product-img" src="${escapeHtml(p.image_url || "")}" alt="${escapeHtml(p.name)}" />
+            <span><b>${escapeHtml(p.name)}</b><br>₹${p.price.toFixed(0)} • ★ ${p.rating}</span>
+          </div>
+          <button onclick="addToCart(${p.id})">+ Cart</button>
+        </div>`
+      )
+      .join("");
+
+    box.innerHTML += `<div class="bot-msg">${escapeHtml(data.reply || "No response.")}${productCards}</div>`;
+  } catch {
+    loadingEl.remove();
+    box.innerHTML += `<div class="bot-msg">Network error. Please try again.</div>`;
+  }
   box.scrollTop = box.scrollHeight;
 }
 
