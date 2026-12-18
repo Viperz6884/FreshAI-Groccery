@@ -204,7 +204,12 @@ async function loadCart() {
     fetch("/api/cart", { headers: headers() }),
     fetch("/api/addresses", { headers: headers() }),
   ]);
-  if (!cartRes.ok) return;
+  if (cartRes.status === 401) {
+    token = "";
+    localStorage.removeItem("token");
+    return;
+  }
+
 
   const cart = await cartRes.json();
   const addresses = await addrRes.json();

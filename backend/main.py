@@ -220,5 +220,8 @@ def chat_with_ai(
         }
 
 
-# Serve Frontend (must stay at the bottom)
-app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
+from pathlib import Path
+
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
+
