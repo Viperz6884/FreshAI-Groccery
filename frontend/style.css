@@ -15,18 +15,6 @@ html {
   scrollbar-width: none;
 }
 
-/* Product Card Hover */
-.product-card {
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-}
-
-.product-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-  border-color: #d9e8dc;
-}
-
-/* Modal & Cart Drawer */
 .modal {
   position: fixed;
   inset: 0;
@@ -65,7 +53,7 @@ html {
 .auth-status.success {
   background: #dcfce7;
   border-color: #86efac;
-  color: #0E4D2C;
+  color: #165A38;
 }
 
 .auth-status.error {
@@ -74,7 +62,6 @@ html {
   color: #991b1b;
 }
 
-/* Floating AI Chatbot */
 .chat-ball {
   position: fixed;
   bottom: 22px;
@@ -82,18 +69,18 @@ html {
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: #0E4D2C;
+  background: #165A38;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(14, 77, 44, 0.35);
+  box-shadow: 0 8px 24px rgba(22, 90, 56, 0.35);
   z-index: 35;
   transition: transform 0.18s ease, background 0.18s ease;
 }
 
 .chat-ball:hover {
   transform: scale(1.07);
-  background: #0A3B21;
+  background: #0E4228;
 }
 
 .chatbot {
@@ -125,7 +112,7 @@ html {
 .user-msg {
   align-self: flex-end;
   background: #dcfce7;
-  color: #0E4D2C;
+  color: #165A38;
   padding: 8px 12px;
   border-radius: 14px 14px 2px 14px;
   max-width: 85%;
@@ -162,7 +149,6 @@ html {
   flex-shrink: 0;
 }
 
-/* Toast Animation */
 @keyframes toastIn {
   from {
     opacity: 0;
