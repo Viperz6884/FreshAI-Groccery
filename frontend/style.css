@@ -11,7 +11,6 @@ html {
   scrollbar-width: none;
 }
 
-/* True Frosted Glass Card */
 .hero-glass {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.10));
   backdrop-filter: blur(18px) saturate(140%);

@@ -4,13 +4,13 @@ from .models import Product
 USD_TO_INR = 92.31
 
 SAMPLE_PRODUCTS = [
-    {"name": "Organic Honeycrisp Apples", "category": "Fruits", "price": round(6.50 * USD_TO_INR), "rating": 4.8, "unit": "1 kg", "image_url": "/images/apples.svg"},
-    {"name": "Fresh Baby Spinach", "category": "Vegetables", "price": round(3.20 * USD_TO_INR), "rating": 4.6, "unit": "250 g", "image_url": "/images/spinach.svg"},
-    {"name": "Greek Yogurt Plain", "category": "Dairy", "price": round(5.40 * USD_TO_INR), "rating": 4.7, "unit": "500 g", "image_url": "/images/yogurt.svg"},
-    {"name": "Artisan Sourdough Bread", "category": "Bakery", "price": round(4.80 * USD_TO_INR), "rating": 4.9, "unit": "1 loaf", "image_url": "/images/bread.svg"},
-    {"name": "Extra Virgin Olive Oil", "category": "Pantry", "price": round(16.99 * USD_TO_INR), "rating": 4.8, "unit": "750 ml", "image_url": "/images/olive_oil.svg"},
-    {"name": "Raw Wildflower Honey", "category": "Pantry", "price": round(12.50 * USD_TO_INR), "rating": 4.6, "unit": "500 g", "image_url": "/images/honey.svg"},
-    {"name": "Almond Milk Unsweetened", "category": "Dairy", "price": round(3.99 * USD_TO_INR), "rating": 4.3, "unit": "1 L", "image_url": "/images/almond_milk.svg"},
+    {"name": "Organic Honeycrisp Apples", "category": "Fruits", "price": round(6.50 * USD_TO_INR), "rating": 4.8, "unit": "1 kg", "image_url": "/images/apples.png"},
+    {"name": "Fresh Baby Spinach", "category": "Vegetables", "price": round(3.20 * USD_TO_INR), "rating": 4.6, "unit": "250 g", "image_url": "/images/spinach.png"},
+    {"name": "Greek Yogurt Plain", "category": "Dairy", "price": round(5.40 * USD_TO_INR), "rating": 4.7, "unit": "500 g", "image_url": "/images/yogurt.png"},
+    {"name": "Artisan Sourdough Bread", "category": "Bakery", "price": round(4.80 * USD_TO_INR), "rating": 4.9, "unit": "1 loaf", "image_url": "/images/bread.png"},
+    {"name": "Extra Virgin Olive Oil", "category": "Pantry", "price": round(16.99 * USD_TO_INR), "rating": 4.8, "unit": "750 ml", "image_url": "/images/olive_oil.png"},
+    {"name": "Raw Wildflower Honey", "category": "Pantry", "price": round(12.50 * USD_TO_INR), "rating": 4.6, "unit": "500 g", "image_url": "/images/honey.png"},
+    {"name": "Almond Milk Unsweetened", "category": "Dairy", "price": round(3.99 * USD_TO_INR), "rating": 4.3, "unit": "1 L", "image_url": "/images/almond_milk.png"},
     {"name": "Premium Saffron Threads", "category": "Pantry", "price": round(24.00 * USD_TO_INR), "rating": 4.9, "unit": "2 g", "image_url": "/images/saffron.svg"},
     {"name": "Basmati Rice Aged", "category": "Pantry", "price": round(14.00 * USD_TO_INR), "rating": 4.7, "unit": "5 kg", "image_url": "/images/rice.svg"},
     {"name": "Avocados Hass", "category": "Fruits", "price": round(7.00 * USD_TO_INR), "rating": 4.5, "unit": "4 pcs", "image_url": "/images/avocado.svg"},
