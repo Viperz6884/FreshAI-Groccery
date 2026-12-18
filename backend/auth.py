@@ -7,9 +7,14 @@ from sqlalchemy.orm import Session
 from .database import get_db
 from .models import User
 
-JWT_SECRET = os.getenv("JWT_SECRET", "dev-secret-key")
+JWT_SECRET = os.getenv("JWT_SECRET", "").strip()
+FIREBASE_API_KEY = os.getenv("FIREBASE_API_KEY", "").strip()
 ALGORITHM = "HS256"
-FIREBASE_API_KEY = os.getenv("FIREBASE_API_KEY", "AIzaSyDVPNgplPPeW7BC9e3E-V0d36Cm3650nyY")
+
+if not JWT_SECRET:
+    raise RuntimeError("JWT_SECRET is not set in the environment.")
+if not FIREBASE_API_KEY:
+    raise RuntimeError("FIREBASE_API_KEY is not set in the environment.")
 
 
 def verify_firebase_id_token(id_token: str) -> dict:
@@ -17,8 +22,8 @@ def verify_firebase_id_token(id_token: str) -> dict:
     url = f"https://identitytoolkit.googleapis.com/v1/accounts:lookup?key={FIREBASE_API_KEY}"
     try:
         resp = requests.post(url, json={"idToken": id_token}, timeout=10)
-    except requests.RequestException as exc:
-        raise HTTPException(status_code=503, detail=f"Firebase verification unavailable: {exc}")
+    except requests.RequestException:
+        raise HTTPException(status_code=503, detail="Firebase verification temporarily unavailable.")
 
     if resp.status_code != 200:
         raise HTTPException(status_code=401, detail="Invalid or expired Firebase token.")
@@ -55,7 +60,7 @@ def get_current_user(
 ) -> User:
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Please sign in first.")
-    token = authorization.split(" ")[1]
+    token = authorization.split(" ", 1)[1]
     try:
         payload = jwt.decode(token, JWT_SECRET, algorithms=[ALGORITHM])
         user_id = int(payload["sub"])
