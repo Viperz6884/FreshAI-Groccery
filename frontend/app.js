@@ -82,10 +82,10 @@ function handleHeroCta() {
 }
 
 function handleSearchJump() {
-  const q = (document.getElementById("search-input")?.value || document.getElementById("search-input-mobile")?.value || "").trim();
-  if (!q) return showToast("Type an item to search!", "info");
-  showToast(`Searching for "${q}" — catalog section coming next!`, "info");
+  renderSmartBasket();
+  document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" });
 }
+
 
 function headers() {
   return {
@@ -219,7 +219,7 @@ async function signOutUser() {
   showToast("Signed out.", "info");
 }
 
-async function addToCart(productId) {
+async function addToCart(productId, btnEl) {
   if (!token) return toggleSection("auth-modal");
   const res = await fetch("/api/cart/add", {
     method: "POST",
@@ -227,9 +227,19 @@ async function addToCart(productId) {
     body: JSON.stringify({ product_id: productId, quantity: 1 }),
   });
   if (!res.ok) return showToast("Could not add item.", "error");
+  if (btnEl) {
+    const prev = btnEl.textContent;
+    btnEl.textContent = "Added ✓";
+    btnEl.classList.add("bg-[#CC0000]", "text-white");
+    setTimeout(() => {
+      btnEl.textContent = prev;
+      btnEl.classList.remove("bg-[#CC0000]", "text-white");
+    }, 800);
+  }
   showToast("Added to your basket!");
   loadCart();
 }
+
 
 async function removeCartItem(itemId) {
   await fetch(`/api/cart/${itemId}`, { method: "DELETE", headers: headers() });
@@ -373,6 +383,217 @@ document.addEventListener("click", (event) => {
   closeChatbot();
 });
 
+// ==================== PORTION 3: MY SMART BASKET ====================
+let allProducts = [];
+let activeCategory = "All";
+let basketPage = 0;
+let basketViewAll = false;
+const BASKET_PAGE_SIZE = 4;
+const wishlistIds = new Set(JSON.parse(localStorage.getItem("wishlist") || "[]"));
+
+function getFilteredProducts() {
+  const query = (
+    document.getElementById("search-input")?.value ||
+    document.getElementById("search-input-mobile")?.value ||
+    ""
+  )
+    .trim()
+    .toLowerCase();
+
+  return allProducts.filter((p) => {
+    const catMatch =
+      activeCategory === "All" ||
+      p.category.toLowerCase().includes(activeCategory.toLowerCase()) ||
+      activeCategory.toLowerCase().includes(p.category.toLowerCase());
+    const queryMatch =
+      !query ||
+      p.name.toLowerCase().includes(query) ||
+      p.category.toLowerCase().includes(query);
+    return catMatch && queryMatch;
+  });
+}
+
+function smartBasketCardHtml(p) {
+  const mrp = Math.round(p.price * 1.25);
+  const isSaved = wishlistIds.has(p.id);
+  const packOptions = [p.unit, `2 × ${p.unit}`];
+
+  return `
+    <article class="bg-white rounded-xl border border-slate-200/80 p-4 flex flex-col justify-between shadow-[0_2px_8px_rgba(15,23,42,0.04)] hover:shadow-[0_8px_24px_rgba(15,23,42,0.08)] transition">
+      <div>
+        <!-- Framed Image Box -->
+        <div class="relative rounded-lg border border-slate-100 bg-white h-[210px] flex items-center justify-center p-4 overflow-hidden">
+          <!-- Discount Ribbon -->
+          <span class="absolute top-0 left-0 bg-[#4E7D20] text-white text-[11px] font-bold px-2.5 py-1 rounded-br-lg tracking-wide">
+            20% OFF
+          </span>
+
+          <img
+            src="${escapeHtml(p.image_url || "")}"
+            alt="${escapeHtml(p.name)}"
+            class="max-h-[155px] w-auto object-contain transition duration-300 hover:scale-105"
+          />
+
+          <!-- Veg Indicator -->
+          <span
+            title="Vegetarian"
+            class="absolute bottom-2.5 left-2.5 w-4 h-4 rounded-[3px] border border-[#16833B] bg-white flex items-center justify-center"
+          >
+            <span class="w-2 h-2 rounded-full bg-[#16833B]"></span>
+          </span>
+        </div>
+
+        <!-- ETA Row -->
+        <div class="flex items-center justify-end mt-2.5">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-[11px] font-bold text-slate-700">
+            <span class="text-[#4E7D20]">⚡</span> 30 MINS
+          </span>
+        </div>
+
+        <!-- Brand & Title -->
+        <p class="text-[12px] text-slate-400 font-medium mt-1">${escapeHtml(p.category)}</p>
+        <h3 class="text-[15px] font-semibold text-slate-900 mt-0.5 leading-snug line-clamp-2 min-h-[42px]">
+          ${escapeHtml(p.name)}
+        </h3>
+
+        <!-- Pack Size Dropdown -->
+        <div class="mt-3">
+          <select
+            aria-label="Select pack size"
+            class="w-full h-9 px-3 rounded-md border border-slate-300 bg-white text-[13px] text-slate-700 font-medium focus:outline-none focus:border-forest"
+          >
+            ${packOptions.map((opt) => `<option>${escapeHtml(opt)}</option>`).join("")}
+          </select>
+        </div>
+
+        <!-- Price + Strikethrough MRP -->
+        <div class="flex items-baseline gap-2 mt-3.5">
+          <span class="text-[17px] font-bold text-slate-900">₹${p.price.toFixed(2)}</span>
+          <span class="text-[13px] text-slate-400 line-through">₹${mrp.toFixed(2)}</span>
+          <span class="ml-auto text-[12px] font-semibold text-amber-500">★ ${Number(p.rating).toFixed(1)}</span>
+        </div>
+      </div>
+
+      <!-- Bottom Wishlist + Add Row -->
+      <div class="flex items-center gap-2.5 mt-5 pt-1">
+        <button
+          onclick="toggleWishlist(${p.id})"
+          aria-label="Save item"
+          class="w-10 h-10 rounded-md border ${isSaved
+      ? "border-rose-500 bg-rose-50 text-rose-600"
+      : "border-slate-300 bg-white text-slate-600 hover:border-slate-400"
+    } flex items-center justify-center shrink-0 transition"
+        >
+          <svg class="w-[18px] h-[18px]" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z" />
+          </svg>
+        </button>
+
+        <button
+          onclick="addToCart(${p.id}, this)"
+          class="flex-1 h-10 rounded-md border border-[#CC0000] text-[#CC0000] hover:bg-[#CC0000] hover:text-white font-semibold text-[14px] transition"
+        >
+          Add
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+function renderSmartBasket() {
+  const grid = document.getElementById("smart-basket-grid");
+  const subtitle = document.getElementById("basket-subtitle");
+  const viewAllBtn = document.getElementById("basket-view-all-btn");
+  const arrows = document.getElementById("basket-nav-arrows");
+  if (!grid) return;
+
+  const filtered = getFilteredProducts();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / BASKET_PAGE_SIZE));
+  if (basketPage >= totalPages) basketPage = 0;
+
+  const visible = basketViewAll
+    ? filtered
+    : filtered.slice(basketPage * BASKET_PAGE_SIZE, basketPage * BASKET_PAGE_SIZE + BASKET_PAGE_SIZE);
+
+  if (activeCategory !== "All") {
+    subtitle.innerHTML = `Showing ${filtered.length} items in <b>${escapeHtml(activeCategory)}</b> • <button onclick="selectCategory('All')" class="text-forest underline font-semibold">Show all</button>`;
+  } else {
+    subtitle.textContent = `Showing ${visible.length} of ${filtered.length} fresh groceries`;
+  }
+
+  if (viewAllBtn) viewAllBtn.textContent = basketViewAll ? "Show Less" : "View All";
+  if (arrows) arrows.classList.toggle("hidden", basketViewAll || totalPages <= 1);
+
+  grid.innerHTML =
+    visible.map(smartBasketCardHtml).join("") ||
+    `<div class="col-span-full bg-white rounded-xl border border-slate-200 py-12 text-center text-sm text-slate-500">
+      No groceries match your filter. <button onclick="selectCategory('All')" class="text-forest font-bold underline ml-1">Reset</button>
+    </div>`;
+}
+
+function slideBasket(dir) {
+  const filtered = getFilteredProducts();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / BASKET_PAGE_SIZE));
+  basketPage = (basketPage + dir + totalPages) % totalPages;
+  renderSmartBasket();
+}
+
+function toggleBasketViewAll() {
+  basketViewAll = !basketViewAll;
+  renderSmartBasket();
+}
+
+function toggleWishlist(productId) {
+  if (wishlistIds.has(productId)) {
+    wishlistIds.delete(productId);
+    showToast("Removed from My Items", "info");
+  } else {
+    wishlistIds.add(productId);
+    showToast("Saved to My Items!");
+  }
+  localStorage.setItem("wishlist", JSON.stringify([...wishlistIds]));
+  renderSmartBasket();
+}
+
+function selectCategory(cat) {
+  activeCategory = cat;
+  basketPage = 0;
+  renderSmartBasket();
+  document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function toggleAllCategories() {
+  selectCategory("All");
+}
+
+async function loadProducts() {
+  try {
+    const res = await fetch("/api/products");
+    if (!res.ok) throw new Error("Failed to fetch products");
+    allProducts = await res.json();
+    renderSmartBasket();
+  } catch {
+    const grid = document.getElementById("smart-basket-grid");
+    if (grid) {
+      grid.innerHTML = `<p class="col-span-full text-center text-sm text-rose-600 py-8">Could not load groceries right now.</p>`;
+    }
+  }
+}
+
+// Live search wiring for Portion 1 search inputs
+document.getElementById("search-input")?.addEventListener("input", (e) => {
+  const m = document.getElementById("search-input-mobile");
+  if (m) m.value = e.target.value;
+  basketPage = 0;
+  renderSmartBasket();
+});
+document.getElementById("search-input-mobile")?.addEventListener("input", (e) => {
+  const d = document.getElementById("search-input");
+  if (d) d.value = e.target.value;
+  basketPage = 0;
+  renderSmartBasket();
+});
+
 window.cycleHeroReview = cycleHeroReview;
 window.handleHeroCta = handleHeroCta;
 window.handleSearchJump = handleSearchJump;
@@ -392,6 +613,14 @@ window.placeOrder = placeOrder;
 window.openChatbot = openChatbot;
 window.closeChatbot = closeChatbot;
 window.sendChat = sendChat;
+window.slideBasket = slideBasket;
+window.toggleBasketViewAll = toggleBasketViewAll;
+window.toggleWishlist = toggleWishlist;
+window.selectCategory = selectCategory;
+window.toggleAllCategories = toggleAllCategories;
+
+loadProducts();
+
 
 if (fbAuth) {
   onAuthStateChanged(fbAuth, async (user) => {
