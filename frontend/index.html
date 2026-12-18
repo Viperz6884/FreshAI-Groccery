@@ -4,72 +4,151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FreshAI Grocery — Farm Fresh, AI Powered</title>
+  <title>freshAI — Farm Fresh Groceries, Powered by AI</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          colors: {
+            forest: '#0E4D2C',
+            'forest-dark': '#0A3B21',
+            'lime-brand': '#B3E845',
+            'lime-rich': '#9BE03B',
+            sand: '#F7EEDB',
+            butter: '#F8F9B6',
+            honey: '#F5D688',
+            'quote-bg': '#FAF3BE',
+          },
+        },
+      },
+    };
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 
-<body class="bg-[#f8faf9] text-slate-800 antialiased">
+<body class="bg-white text-slate-900 font-sans antialiased">
 
-  <!-- Top Utility Header -->
-  <header class="bg-white border-b border-slate-100 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-2 shrink-0">
+  <!-- ==================== 1. TOP UTILITY HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white shadow-[0_1px_0_rgba(15,23,42,0.06)]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-3 lg:gap-5">
+      <!-- Brand Wordmark -->
+      <a href="#" class="flex items-center gap-1.5 shrink-0">
+        <span class="text-[28px] font-extrabold tracking-tight text-forest leading-none">fresh</span>
         <span
-          class="w-9 h-9 rounded-xl bg-[#14532d] text-lime-300 font-black flex items-center justify-center text-lg">F</span>
-        <span class="text-xl font-extrabold tracking-tight text-[#14532d]">Fresh<span
-            class="text-lime-600">AI</span></span>
+          class="px-1.5 py-0.5 rounded-md bg-lime-brand text-forest-dark text-[10px] font-extrabold tracking-wide uppercase">AI</span>
       </a>
 
-      <!-- Search Bar -->
-      <div class="flex-1 max-w-xl hidden sm:block">
-        <div class="relative">
-          <input id="search-input" type="text" placeholder="Search apples, sourdough, honey, matcha..."
-            class="w-full pl-4 pr-11 py-2.5 rounded-full bg-slate-100 border border-transparent focus:bg-white focus:border-[#14532d] focus:outline-none text-sm transition" />
-          <button onclick="scrollToCatalog()"
-            class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#14532d] text-white flex items-center justify-center hover:bg-emerald-800"
-            aria-label="Search">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+      <!-- Search Pill -->
+      <div class="hidden md:flex flex-1 max-w-[380px]">
+        <div class="relative w-full">
+          <input id="search-input" type="text" placeholder="Search fresh groceries..."
+            class="w-full h-10 pl-4 pr-11 rounded-full bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-forest focus:outline-none transition" />
+          <button onclick="scrollToSection('featured')" aria-label="Search groceries"
+            class="absolute right-1 top-1 w-8 h-8 rounded-full bg-forest text-white flex items-center justify-center hover:bg-forest-dark transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
             </svg>
           </button>
         </div>
       </div>
 
-      <!-- Right Actions -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <span id="user-label" class="text-xs sm:text-sm font-medium text-slate-600 hidden md:inline">Guest</span>
+      <!-- Delivery ETA / Location Pill -->
+      <button onclick="openCartDrawer()"
+        class="hidden xl:flex items-center gap-2 h-10 px-3.5 rounded-full border border-slate-200 bg-white hover:border-forest text-xs font-medium text-slate-700 transition shrink-0">
+        <svg class="w-4 h-4 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="1.9"
+          viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z" />
+          <circle cx="12" cy="11" r="2.2" />
+        </svg>
+        <span id="header-location-text">Delivery: 30–45 mins</span>
+        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+        <button onclick="openChatbot(event)"
+          class="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-forest transition"
+          data-open-chat="true">
+          <svg class="w-[18px] h-[18px] text-forest" fill="none" stroke="currentColor" stroke-width="1.9"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+          </svg>
+          <span class="hidden lg:inline">Ask AI</span>
+        </button>
+
+        <!-- Account -->
         <button id="auth-nav-btn" onclick="toggleSection('auth-modal')"
-          class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 hover:border-[#14532d] hover:text-[#14532d] transition">
-          Sign In
+          class="flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-forest transition">
+          <span class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center">
+            <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="1.9"
+              viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="3.5" />
+              <path stroke-linecap="round" d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5" />
+            </svg>
+          </span>
+          <span class="hidden sm:inline">Account</span>
         </button>
-        <button id="signout-btn" onclick="signOutUser()"
-          class="hidden px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
-          Sign Out
-        </button>
-        <button onclick="toggleSection('cart-drawer'); loadCart();"
-          class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#14532d] text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
-          <span>Cart</span>
-          <span id="cart-count" class="px-1.5 py-0.5 text-xs rounded-full bg-lime-400 text-[#14532d] font-bold">0</span>
+
+        <div id="user-pill" class="hidden flex items-center gap-2">
+          <span id="user-label" class="text-xs font-bold text-forest max-w-[110px] truncate"></span>
+          <button id="signout-btn" onclick="signOutUser()"
+            class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 transition">
+            Sign out
+          </button>
+        </div>
+
+        <!-- Cart Button -->
+        <button onclick="openCartDrawer()"
+          class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full hover:bg-slate-50 border border-transparent hover:border-slate-200 transition">
+          <span class="relative w-8 h-8 rounded-full bg-forest/10 flex items-center justify-center">
+            <svg class="w-4 h-4 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 4h2l2.4 10.5a2 2 0 002 1.5h8.2a2 2 0 002-1.5L21 7H6" />
+              <circle cx="10" cy="20" r="1.4" fill="currentColor" />
+              <circle cx="18" cy="20" r="1.4" fill="currentColor" />
+            </svg>
+            <span id="cart-count"
+              class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-lime-brand text-forest-dark text-[10px] font-extrabold flex items-center justify-center">0</span>
+          </span>
+          <span id="cart-total-pill" class="hidden sm:inline text-xs font-bold text-slate-900">₹0</span>
         </button>
       </div>
     </div>
 
-    <!-- Dark Green Nav Strip -->
-    <nav class="bg-[#14532d] text-emerald-50 text-xs sm:text-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-10 flex items-center justify-between overflow-x-auto gap-6">
-        <div class="flex items-center gap-5 whitespace-nowrap">
-          <a href="#categories" class="hover:text-lime-300 transition">Categories</a>
-          <a href="#featured" class="hover:text-lime-300 transition">Featured</a>
-          <a href="#top-picks" class="hover:text-lime-300 transition">Top Picks</a>
-          <button onclick="openChatbot(event)" class="text-lime-300 font-semibold hover:underline">Ask AI
+    <!-- ==================== 2. DARK GREEN NAV STRIP ==================== -->
+    <nav class="bg-forest text-white">
+      <div
+        class="max-w-[1280px] mx-auto px-4 sm:px-6 h-10 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar text-[12px]">
+        <a href="#featured"
+          class="font-semibold text-lime-brand whitespace-nowrap shrink-0 flex items-center gap-1.5 hover:underline">
+          <span>⚡</span>
+          <span>Fresh deals and offers!</span>
+        </a>
+        <div class="flex items-center gap-5 lg:gap-7 whitespace-nowrap text-emerald-50/90 font-medium">
+          <a href="#" class="hover:text-lime-brand transition">Home</a>
+          <a href="#categories" class="hover:text-lime-brand transition">Categories</a>
+          <a href="#featured" class="hover:text-lime-brand transition">Featured</a>
+          <a href="#top-picks" class="hover:text-lime-brand transition">Top Picks</a>
+          <button onclick="openChatbot(event)" data-open-chat="true" class="hover:text-lime-brand transition">AI
             Assistant</button>
         </div>
-        <div class="hidden md:flex items-center gap-2 text-emerald-200 whitespace-nowrap">
-          <span>⚡ 30–45 min delivery</span>
-          <span>•</span>
+        <div class="hidden md:flex items-center gap-1.5 whitespace-nowrap text-lime-brand font-semibold shrink-0">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
+            <circle cx="7" cy="18" r="1.5" />
+            <circle cx="17.5" cy="18" r="1.5" />
+          </svg>
           <span>Free delivery over ₹4,616</span>
         </div>
       </div>
@@ -77,301 +156,544 @@
   </header>
 
   <main>
-    <!-- Bento Hero Section -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Left Trust Column -->
-        <div class="lg:col-span-4 flex flex-col gap-3">
-          <div class="bg-[#ecfdf5] rounded-2xl p-5 flex items-center justify-between border border-emerald-100">
-            <div>
-              <span class="inline-block px-2.5 py-1 rounded-full bg-lime-300 text-[#14532d] text-xs font-bold mb-2">100%
-                Farm Fresh</span>
-              <h2 class="text-xl font-extrabold text-[#14532d] leading-snug">Daily Harvest<br />To Your Kitchen</h2>
-            </div>
-            <img src="/images/fruits_vegetables.png" alt="Fresh produce" class="w-24 h-24 object-contain" />
+    <!-- ==================== 3. BENTO HERO SECTION ==================== -->
+    <section class="max-w-[1280px] mx-auto px-4 sm:px-6 pt-5 pb-4">
+      <!-- Mobile Search -->
+      <div class="md:hidden mb-4">
+        <div class="relative">
+          <input id="search-input-mobile" type="text" placeholder="Search fresh groceries..."
+            class="w-full h-10 pl-4 pr-11 rounded-full bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-forest focus:outline-none" />
+          <button onclick="scrollToSection('featured')"
+            class="absolute right-1 top-1 w-8 h-8 rounded-full bg-forest text-white flex items-center justify-center"
+            aria-label="Search">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- Left Bento Column (~30%) -->
+        <div class="lg:col-span-4 xl:col-span-3 flex flex-col gap-3">
+          <!-- Top Mini Feature Visual Card -->
+          <div
+            class="relative flex-1 min-h-[156px] rounded-2xl overflow-hidden bg-gradient-to-br from-[#eef7ec] to-[#dcefd7] flex items-center justify-center p-4 group">
+            <img src="/images/fruits_vegetables.png" alt="Fresh farm harvest" onerror="this.src='/images/apples.svg'"
+              class="h-36 w-auto object-contain drop-shadow-md group-hover:scale-105 transition duration-300" />
+            <span
+              class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-forest text-[11px] font-bold shadow-sm">
+              Daily Harvest
+            </span>
           </div>
 
-          <div class="bg-[#fef9c3]/70 rounded-xl px-4 py-3.5 flex items-center gap-3 border border-amber-100">
-            <span class="text-lg">🌿</span>
-            <div>
-              <p class="text-sm font-bold text-slate-800">Freshness Guaranteed</p>
-              <p class="text-xs text-slate-600">Handpicked produce & organic staples</p>
-            </div>
-          </div>
+          <!-- 3 Warm Cream Trust Pills -->
+          <button onclick="scrollToSection('featured')"
+            class="h-[52px] px-4 rounded-xl bg-sand hover:bg-[#efe1c5] transition flex items-center justify-center gap-2.5 text-[13px] font-semibold text-stone-800">
+            <svg class="w-[18px] h-[18px] text-amber-800 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Freshness Guaranteed</span>
+          </button>
 
-          <div class="bg-[#fef9c3]/70 rounded-xl px-4 py-3.5 flex items-center gap-3 border border-amber-100">
-            <span class="text-lg">⚡</span>
-            <div>
-              <p class="text-sm font-bold text-slate-800">30–45 Min Express Delivery</p>
-              <p class="text-xs text-slate-600">Packed fresh and delivered to your door</p>
-            </div>
-          </div>
+          <button onclick="openCartDrawer()"
+            class="h-[52px] px-4 rounded-xl bg-sand hover:bg-[#efe1c5] transition flex items-center justify-center gap-2.5 text-[13px] font-semibold text-stone-800">
+            <svg class="w-[18px] h-[18px] text-amber-800 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
+              <circle cx="7" cy="18" r="1.5" />
+              <circle cx="17.5" cy="18" r="1.5" />
+            </svg>
+            <span>30–45 Min Delivery</span>
+          </button>
 
-          <button onclick="openChatbot(event)"
-            class="text-left bg-[#fef9c3]/70 hover:bg-[#fef08a] rounded-xl px-4 py-3.5 flex items-center gap-3 border border-amber-100 transition">
-            <span class="text-lg">🤖</span>
-            <div>
-              <p class="text-sm font-bold text-slate-800">AI Shopping Assistant</p>
-              <p class="text-xs text-slate-600">Filter by budget, rating, or recipe ideas</p>
-            </div>
+          <button onclick="openChatbot(event)" data-open-chat="true"
+            class="h-[52px] px-4 rounded-xl bg-sand hover:bg-[#efe1c5] transition flex items-center justify-center gap-2.5 text-[13px] font-semibold text-stone-800">
+            <svg class="w-[18px] h-[18px] text-amber-800 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+            </svg>
+            <span>AI Shopping Assistant</span>
           </button>
         </div>
 
-        <!-- Right Hero Banner -->
+        <!-- Right Big Hero Photo Card (~70%) -->
         <div
-          class="lg:col-span-8 relative rounded-3xl overflow-hidden min-h-[340px] flex items-end p-6 sm:p-10 shadow-sm">
-          <img src="/images/hero_bg.jpeg" alt="Fresh groceries" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-r from-[#14532d]/80 via-[#14532d]/40 to-transparent"></div>
+          class="lg:col-span-8 xl:col-span-9 relative rounded-2xl overflow-hidden min-h-[340px] sm:min-h-[372px] bg-forest">
+          <img src="/images/hero_bg.jpeg" alt="Fresh organic produce farmer" onerror="this.style.display='none'"
+            class="absolute inset-0 w-full h-full object-cover object-center" />
+          <div class="absolute inset-0 bg-gradient-to-tr from-[#0b2f1c]/65 via-[#0b2f1c]/20 to-[#0b2f1c]/15"></div>
 
-          <div class="relative z-10 max-w-md bg-white/90 backdrop-blur-md rounded-2xl p-6 shadow-lg">
-            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">Smart Grocery Store</p>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#14532d] leading-tight">
-              All your grocery needs, delivered fresh.
-            </h1>
-            <p class="text-sm text-slate-600 mt-2">
-              Browse curated fruits, dairy, bakery, and pantry essentials—or let FreshAI build your basket.
-            </p>
-            <div class="flex flex-wrap gap-3 mt-5">
-              <a href="#featured"
-                class="px-5 py-2.5 rounded-full bg-[#14532d] text-white text-sm font-semibold hover:bg-emerald-800 transition">
-                Shop Now
-              </a>
-              <button onclick="openChatbot(event)"
-                class="px-5 py-2.5 rounded-full bg-lime-300 text-[#14532d] text-sm font-bold hover:bg-lime-400 transition">
-                Ask FreshAI
+          <!-- Right-side Floating Glass UI Cluster (Matches Reference Screenshot) -->
+          <div class="relative z-10 h-full p-5 sm:p-8 flex flex-col justify-between items-end">
+            <!-- Top Metric Chip -->
+            <div
+              class="hidden sm:flex items-center gap-3 px-4 py-2 rounded-2xl bg-black/25 backdrop-blur-md border border-white/20 text-white">
+              <span class="text-[11px] font-medium text-white/85">Quality Score</span>
+              <span class="text-xl font-extrabold tracking-tight text-lime-brand">98%</span>
+            </div>
+
+            <!-- Middle Quick AI Pill + Bottom Cream CTA Card -->
+            <div class="w-full max-w-[300px] sm:max-w-[320px] flex flex-col gap-3 mt-auto">
+              <!-- Floating White Prompt Bar -->
+              <button onclick="askPreset('Give me dairy products under 500 with rating 4.3')" data-open-chat="true"
+                class="hidden sm:flex items-center justify-between gap-2 w-full h-10 px-4 rounded-full bg-white/95 backdrop-blur shadow-md text-xs font-medium text-slate-600 hover:bg-white transition text-left">
+                <span class="truncate">✨ Ask AI: "Dairy under ₹500..."</span>
+                <span class="text-forest font-bold shrink-0">→</span>
               </button>
+
+              <!-- Cream Frosted CTA Card -->
+              <div
+                class="rounded-2xl bg-[#F5F0DC]/95 backdrop-blur-md p-5 sm:p-6 shadow-xl border border-white/60 text-center">
+                <h1 class="text-[22px] sm:text-[26px] font-extrabold text-forest-dark leading-[1.15] tracking-tight">
+                  All your grocery needs at hand
+                </h1>
+                <button onclick="scrollToSection('featured')"
+                  class="mt-4 w-full h-10 rounded-full bg-forest hover:bg-forest-dark text-white text-xs sm:text-[13px] font-bold flex items-center justify-center gap-2 transition shadow-sm">
+                  <span>Start shopping now</span>
+                  <span>→</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Lime Feature Strip -->
-    <section class="bg-[#a3e635] text-[#14532d] py-3.5">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs sm:text-sm font-bold">
-        <div class="flex items-center gap-2 justify-center">✓ 100% Organic Options</div>
-        <div class="flex items-center gap-2 justify-center">✓ Verified Top Ratings</div>
-        <div class="flex items-center gap-2 justify-center">✓ 30–45 Min Delivery</div>
-        <div class="flex items-center gap-2 justify-center">✓ AI-Powered Search</div>
+    <!-- ==================== 4. LIME TRUST BAR ==================== -->
+    <section class="max-w-[1280px] mx-auto px-0 sm:px-6">
+      <div class="bg-lime-brand text-forest-dark sm:rounded-lg px-4 py-3">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-[11px] sm:text-[12px] font-bold">
+          <div class="flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4 3-7 7-7 11a7 7 0 0014 0c0-4-3-8-7-11z" />
+            </svg>
+            <span>100% farm fresh produce</span>
+          </div>
+          <div class="flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 2l2.9 6.2L22 9.2l-5 4.8 1.2 6.8L12 17.5 5.8 20.8 7 14 2 9.2l7.1-1z" />
+            </svg>
+            <span>Curated organic & high-rated</span>
+          </div>
+          <div class="flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
+              <circle cx="7" cy="18" r="1.5" />
+              <circle cx="17.5" cy="18" r="1.5" />
+            </svg>
+            <span>Free delivery, T&C apply</span>
+          </div>
+          <div class="flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+            </svg>
+            <span>AI-powered smart assistant</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Categories Section -->
-    <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <!-- ==================== 5. CATEGORIES (PASTEL TINTED) ==================== -->
+    <section id="categories" class="max-w-[1280px] mx-auto px-4 sm:px-6 pt-10 pb-8">
       <div class="flex items-center justify-between mb-5">
-        <h2 class="text-2xl font-extrabold text-slate-900">Categories</h2>
-        <button onclick="selectCategory('All')" class="text-sm font-semibold text-[#14532d] hover:underline">View
-          All</button>
+        <h2 class="text-[22px] font-extrabold text-slate-900 tracking-tight">Categories</h2>
+        <button id="categories-toggle-btn" onclick="toggleAllCategories()"
+          class="text-xs font-bold text-slate-500 hover:text-forest transition">
+          View All
+        </button>
       </div>
-      <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3.5"></div>
+      <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5"></div>
     </section>
 
-    <!-- Featured Products Section -->
-    <section id="featured" class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <!-- ==================== 6. FEATURED PRODUCTS (5×2 GRID) ==================== -->
+    <section id="featured" class="max-w-[1280px] mx-auto px-4 sm:px-6 py-6">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
         <div>
-          <h2 class="text-2xl font-extrabold text-slate-900">Featured Products</h2>
-          <p id="catalog-subtitle" class="text-sm text-slate-500">Showing all fresh groceries</p>
+          <h2 class="text-[22px] font-extrabold text-slate-900 tracking-tight">Featured Products</h2>
+          <p id="featured-subtitle" class="text-xs text-slate-500 mt-0.5">Fresh daily staples straight to your doorstep
+          </p>
         </div>
         <div class="flex items-center gap-3">
           <select id="sort-select"
-            class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:border-[#14532d]">
+            class="h-8 px-3 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-forest">
             <option value="default">Sort: Featured</option>
             <option value="rating">Top Rated</option>
             <option value="price-asc">Price: Low to High</option>
             <option value="price-desc">Price: High to Low</option>
           </select>
+          <button id="featured-toggle-btn" onclick="toggleShowAllFeatured()"
+            class="text-xs font-bold text-slate-500 hover:text-forest transition whitespace-nowrap">
+            View All
+          </button>
         </div>
       </div>
-      <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></div>
-    </section>
 
-    <!-- Top Picks Section -->
-    <section id="top-picks" class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <h2 class="text-2xl font-extrabold text-slate-900">Top Picks by our Shoppers</h2>
-          <p class="text-sm text-slate-500">Highest rated items (4.8★ & above)</p>
-        </div>
+      <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5"></div>
+
+      <!-- Subtle Section Progress Dots -->
+      <div class="flex items-center justify-center gap-1.5 mt-5">
+        <span class="w-6 h-1 rounded-full bg-slate-300"></span>
+        <span class="w-1.5 h-1 rounded-full bg-slate-200"></span>
       </div>
-      <div id="top-picks-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></div>
     </section>
 
-    <!-- AI & Express Delivery Promo Banner -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="bg-[#fef9c3] rounded-3xl p-8 sm:p-10 flex flex-col justify-center">
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">Smart Shopping</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
-            Make your grocery run faster with FreshAI
-          </h2>
-          <p class="text-sm text-slate-600 mt-3">
-            Just ask: <em>"Show me dairy products under ₹500 with rating above 4.5"</em> and add them to your cart in
-            one click.
-          </p>
-          <div class="mt-6">
-            <button onclick="openChatbot(event)"
-              class="px-6 py-3 rounded-full bg-[#14532d] text-white text-sm font-bold hover:bg-emerald-800 transition">
-              Launch AI Assistant
+    <!-- ==================== 7. EDITORIAL FARM STORY BANNERS ==================== -->
+    <section class="max-w-[1280px] mx-auto px-4 sm:px-6 py-7">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Wide Left Story Card -->
+        <div
+          class="lg:col-span-8 relative rounded-2xl overflow-hidden min-h-[270px] sm:min-h-[300px] bg-forest flex items-end group">
+          <img src="/images/hero_bg.jpeg" alt="Naturally produced fresh food" onerror="this.style.display='none'"
+            class="absolute inset-0 w-full h-full object-cover object-left scale-105 group-hover:scale-110 transition duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+          <div class="relative z-10 p-6 sm:p-8 max-w-md">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white leading-snug">
+              See how we naturally source our fresh products
+            </h3>
+            <p class="text-xs text-white/80 mt-2">
+              Carefully selected fruits, vegetables, and artisanal staples delivered in 30–45 minutes.
+            </p>
+            <button onclick="selectCategory('Vegetables')"
+              class="mt-4 px-4 py-2 rounded-full bg-lime-brand text-forest-dark text-xs font-extrabold hover:bg-lime-rich transition">
+              Explore Produce →
             </button>
           </div>
         </div>
-        <div class="bg-[#a3e635] rounded-3xl p-8 flex items-center justify-center">
-          <img src="/images/delivery_truck.svg" alt="Express grocery delivery" class="max-h-56 w-auto drop-shadow-md" />
+
+        <!-- Right Tall Accent Card -->
+        <div
+          class="lg:col-span-4 relative rounded-2xl overflow-hidden min-h-[270px] sm:min-h-[300px] bg-gradient-to-br from-[#2d3e1e] via-[#1c4627] to-[#0E4D2C] flex flex-col justify-between p-6 sm:p-7">
+          <div class="flex justify-center my-auto py-3">
+            <img src="/images/delivery_truck.svg" alt="Fast grocery delivery" class="h-32 w-auto drop-shadow-lg" />
+          </div>
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug">
+                Smart picks tailored to your budget
+              </h3>
+              <p class="text-[11px] text-emerald-100/80 mt-1">Let FreshAI build your basket in seconds.</p>
+            </div>
+            <button onclick="openChatbot(event)" data-open-chat="true" aria-label="Open FreshAI"
+              class="w-10 h-10 rounded-full bg-lime-brand text-forest-dark font-extrabold flex items-center justify-center shrink-0 hover:scale-105 transition">
+              →
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Testimonials Strip -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
-      <div class="bg-[#fde68a]/80 rounded-3xl p-8 sm:p-10">
-        <h2 class="text-2xl font-extrabold text-center text-slate-900 mb-6">See why our customers trust us every day
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="bg-[#fef9c3] rounded-2xl p-6 shadow-sm">
-            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
-            <p class="text-sm text-slate-700 leading-relaxed">
-              "The produce always arrives crisp and fresh. Using the AI assistant to find high-rated snacks under my
-              budget saves me so much time."
-            </p>
-            <p class="text-xs font-bold text-slate-900 mt-4">— Ananya Sen, Kolkata</p>
-          </div>
-          <div class="bg-[#fef9c3] rounded-2xl p-6 shadow-sm">
-            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
-            <p class="text-sm text-slate-700 leading-relaxed">
-              "Super clean checkout and fast 35-minute delivery. The sourdough bread and organic apples are our weekly
-              staples now."
-            </p>
-            <p class="text-xs font-bold text-slate-900 mt-4">— Rohan Das, Howrah</p>
+    <!-- ==================== 8. TOP PICKS BY OUR SHOPPERS (5×2 GRID) ==================== -->
+    <section id="top-picks" class="max-w-[1280px] mx-auto px-4 sm:px-6 py-6">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-[22px] font-extrabold text-slate-900 tracking-tight">Top Picks by our Shoppers</h2>
+        <button onclick="viewTopRated()" class="text-xs font-bold text-slate-500 hover:text-forest transition">
+          View All
+        </button>
+      </div>
+      <div id="top-picks-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5"></div>
+      <div class="flex items-center justify-center gap-1.5 mt-5">
+        <span class="w-6 h-1 rounded-full bg-slate-300"></span>
+        <span class="w-1.5 h-1 rounded-full bg-slate-200"></span>
+      </div>
+    </section>
+
+    <!-- ==================== 9. SPLIT APP / SMART STORE PROMO ==================== -->
+    <section class="max-w-[1280px] mx-auto px-4 sm:px-6 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Left Soft Butter-Yellow Card -->
+        <div
+          class="rounded-2xl bg-butter px-7 py-12 sm:px-12 sm:py-16 flex flex-col items-center justify-center text-center">
+          <h2 class="text-[26px] sm:text-[32px] font-extrabold text-slate-900 leading-[1.15] tracking-tight max-w-md">
+            Make your online shop easier with FreshAI
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-3 max-w-sm leading-relaxed">
+            Use our smart shopping assistant to discover high-rated groceries, filter by rupee budget, and check out
+            fast on any device.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+            <button onclick="openChatbot(event)" data-open-chat="true"
+              class="h-10 px-5 rounded-lg bg-slate-900 hover:bg-forest text-white text-xs font-bold flex items-center gap-2 transition">
+              <span>✨</span>
+              <span>Launch AI Assistant</span>
+            </button>
+            <button onclick="scrollToSection('featured')"
+              class="h-10 px-5 rounded-lg bg-slate-900 hover:bg-forest text-white text-xs font-bold flex items-center gap-2 transition">
+              <span>🛒</span>
+              <span>Browse Store</span>
+            </button>
           </div>
         </div>
+
+        <!-- Right Vibrant Lime Card with Realistic CSS iPhone Mockup -->
+        <div
+          class="rounded-2xl bg-lime-rich px-6 pt-8 pb-0 flex items-end justify-center overflow-hidden min-h-[340px]">
+          <div
+            class="phone-mockup w-[250px] sm:w-[270px] bg-white rounded-t-[36px] border-[9px] border-b-0 border-slate-900 shadow-2xl overflow-hidden">
+            <!-- Dynamic Island -->
+            <div class="h-6 bg-white flex items-center justify-center pt-1">
+              <span class="w-16 h-3.5 rounded-full bg-slate-900"></span>
+            </div>
+            <!-- Mini App Screen -->
+            <div class="px-3 pb-4 pt-1">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-extrabold text-forest">fresh<span
+                    class="text-[9px] ml-0.5 px-1 rounded bg-lime-brand text-forest-dark">AI</span></span>
+                <span
+                  class="w-5 h-5 rounded-full bg-forest text-white text-[9px] flex items-center justify-center font-bold">🛒</span>
+              </div>
+              <div class="relative rounded-xl overflow-hidden h-24 bg-forest mb-2.5 flex items-end p-2">
+                <img src="/images/hero_bg.jpeg" alt="" onerror="this.style.display='none'"
+                  class="absolute inset-0 w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/35"></div>
+                <div class="relative z-10 bg-white/95 rounded-lg px-2 py-1 text-[9px] font-extrabold text-forest-dark">
+                  All your groceries at hand
+                </div>
+              </div>
+              <p class="text-[9px] font-bold text-slate-800 mb-1.5">Categories</p>
+              <div class="grid grid-cols-4 gap-1.5 mb-2.5">
+                <div class="rounded-lg bg-emerald-100 p-1.5 flex items-center justify-center"><img
+                    src="/images/fruits_vegetables.png" alt="" class="h-6 object-contain" /></div>
+                <div class="rounded-lg bg-rose-100 p-1.5 flex items-center justify-center"><img
+                    src="/images/pantry_staples.png" alt="" class="h-6 object-contain" /></div>
+                <div class="rounded-lg bg-amber-100 p-1.5 flex items-center justify-center"><img
+                    src="/images/bakery.png" alt="" class="h-6 object-contain" /></div>
+                <div class="rounded-lg bg-sky-100 p-1.5 flex items-center justify-center"><img
+                    src="/images/dairy_eggs.png" alt="" class="h-6 object-contain" /></div>
+              </div>
+              <p class="text-[9px] font-bold text-slate-800 mb-1.5">Featured</p>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="rounded-lg border border-slate-100 p-1.5 text-center">
+                  <img src="/images/apples.svg" alt="" class="h-8 mx-auto" />
+                  <p class="text-[8px] font-bold text-forest mt-1">₹600</p>
+                </div>
+                <div class="rounded-lg border border-slate-100 p-1.5 text-center">
+                  <img src="/images/bread.svg" alt="" class="h-8 mx-auto" />
+                  <p class="text-[8px] font-bold text-forest mt-1">₹443</p>
+                </div>
+                <div class="rounded-lg border border-slate-100 p-1.5 text-center">
+                  <img src="/images/honey.svg" alt="" class="h-8 mx-auto" />
+                  <p class="text-[8px] font-bold text-forest mt-1">₹1154</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. TESTIMONIALS (WARM HONEY BLOCK) ==================== -->
+    <section class="max-w-[1280px] mx-auto px-4 sm:px-6 pt-4 pb-12">
+      <div class="rounded-2xl bg-honey px-5 sm:px-10 py-10 sm:py-12">
+        <h2 class="text-[24px] sm:text-[28px] font-extrabold text-center text-stone-900 leading-tight max-w-md mx-auto">
+          See why our customers trust us every day
+        </h2>
+
+        <div class="relative mt-8 flex items-center gap-3">
+          <button onclick="prevTestimonial()" aria-label="Previous reviews"
+            class="hidden sm:flex w-9 h-9 rounded-full bg-white/70 hover:bg-white text-stone-800 font-bold items-center justify-center shrink-0 transition">
+            ‹
+          </button>
+
+          <div id="testimonials-grid" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+          <button onclick="nextTestimonial()" aria-label="Next reviews"
+            class="hidden sm:flex w-9 h-9 rounded-full bg-white/70 hover:bg-white text-stone-800 font-bold items-center justify-center shrink-0 transition">
+            ›
+          </button>
+        </div>
+
+        <div id="testimonials-dots" class="flex items-center justify-center gap-1.5 mt-6"></div>
       </div>
     </section>
   </main>
 
-  <!-- Dark Green Footer -->
-  <footer class="bg-[#14532d] text-emerald-100 pt-12 pb-8">
-    <div
-      class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-emerald-800">
-      <div>
-        <span class="text-xl font-extrabold text-white">Fresh<span class="text-lime-400">AI</span></span>
-        <p class="text-xs text-emerald-200 mt-3 leading-relaxed">
-          Farm-fresh groceries paired with an AI shopping assistant to help you shop smarter every day.
-        </p>
+  <!-- ==================== 11. DARK FOREST GREEN FOOTER ==================== -->
+  <footer class="bg-forest-dark text-emerald-100/90 pt-12 pb-8">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <!-- Brand -->
+        <div class="lg:col-span-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-3xl font-extrabold tracking-tight text-white">fresh</span>
+            <span
+              class="px-1.5 py-0.5 rounded bg-lime-brand text-forest-dark text-[10px] font-extrabold uppercase">AI</span>
+          </div>
+          <p class="text-xs text-emerald-200/75 mt-3 leading-relaxed max-w-[230px]">
+            Your everyday smart grocery store delivering farm-fresh produce and organic essentials in 30–45 minutes.
+          </p>
+          <div class="flex items-center gap-3 mt-4 text-emerald-200/70">
+            <a href="#" aria-label="Instagram"
+              class="w-7 h-7 rounded-full border border-white/15 flex items-center justify-center hover:text-lime-brand hover:border-lime-brand transition text-[11px] font-bold">in</a>
+            <a href="#" aria-label="X"
+              class="w-7 h-7 rounded-full border border-white/15 flex items-center justify-center hover:text-lime-brand hover:border-lime-brand transition text-[11px] font-bold">𝕏</a>
+            <a href="#" aria-label="Facebook"
+              class="w-7 h-7 rounded-full border border-white/15 flex items-center justify-center hover:text-lime-brand hover:border-lime-brand transition text-[11px] font-bold">f</a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="lg:col-span-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Shop</h4>
+          <ul class="space-y-2 text-xs text-emerald-200/80">
+            <li><a href="#categories" class="hover:text-lime-brand transition">Categories</a></li>
+            <li><a href="#featured" class="hover:text-lime-brand transition">Featured Products</a></li>
+            <li><a href="#top-picks" class="hover:text-lime-brand transition">Top Picks</a></li>
+            <li><button onclick="openChatbot(event)" data-open-chat="true" class="hover:text-lime-brand transition">AI
+                Assistant</button></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Company</h4>
+          <ul class="space-y-2 text-xs text-emerald-200/80">
+            <li><a href="#" class="hover:text-lime-brand transition">About FreshAI</a></li>
+            <li><a href="#" class="hover:text-lime-brand transition">Farm Sourcing</a></li>
+            <li><a href="#" class="hover:text-lime-brand transition">Delivery Areas</a></li>
+            <li><a href="#" class="hover:text-lime-brand transition">Quality Promise</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Customer Care</h4>
+          <ul class="space-y-2 text-xs text-emerald-200/80">
+            <li><button onclick="openCartDrawer()" class="hover:text-lime-brand transition">Your Cart</button></li>
+            <li><button onclick="toggleSection('auth-modal')" class="hover:text-lime-brand transition">Sign In /
+                Up</button></li>
+            <li><span>ETA: 30–45 mins</span></li>
+            <li><span>Free over ₹4,616</span></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Newsletter</h4>
+          <p class="text-xs text-emerald-200/75 mb-3">Get weekly fresh picks & seasonal offers right in your inbox.</p>
+          <form onsubmit="handleNewsletter(event)" class="relative">
+            <input id="newsletter-email" type="email" required placeholder="Email address"
+              class="w-full h-10 pl-4 pr-11 rounded-full bg-white/10 border border-white/20 text-xs text-white placeholder-emerald-200/60 focus:outline-none focus:border-lime-brand transition" />
+            <button type="submit" aria-label="Subscribe"
+              class="absolute right-1 top-1 w-8 h-8 rounded-full bg-lime-brand text-forest-dark font-extrabold flex items-center justify-center hover:bg-lime-rich transition">
+              →
+            </button>
+          </form>
+        </div>
       </div>
-      <div>
-        <h4 class="text-sm font-bold text-white mb-3">Shop</h4>
-        <ul class="space-y-2 text-xs text-emerald-200">
-          <li><a href="#categories" class="hover:text-lime-300">Categories</a></li>
-          <li><a href="#featured" class="hover:text-lime-300">Featured Products</a></li>
-          <li><a href="#top-picks" class="hover:text-lime-300">Top Picks</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-sm font-bold text-white mb-3">Support</h4>
-        <ul class="space-y-2 text-xs text-emerald-200">
-          <li>30–45 Min Express Delivery</li>
-          <li>Freshness Guarantee</li>
-          <li>24/7 AI Shopping Help</li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-sm font-bold text-white mb-3">Newsletter</h4>
-        <p class="text-xs text-emerald-200 mb-3">Get weekly organic deals in your inbox.</p>
-        <form onsubmit="event.preventDefault(); alert('Subscribed to FreshAI deals!'); this.reset();"
-          class="flex gap-2">
-          <input type="email" required placeholder="Your email"
-            class="w-full px-3 py-2 rounded-lg bg-emerald-900/70 border border-emerald-700 text-xs text-white placeholder-emerald-300 focus:outline-none focus:border-lime-400" />
-          <button type="submit"
-            class="px-3.5 py-2 rounded-lg bg-lime-400 text-[#14532d] text-xs font-bold hover:bg-lime-300">Join</button>
-        </form>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-6 text-[11px] text-emerald-200/60">
+        <span>© 2026 freshAI Grocery. All rights reserved.</span>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:text-white transition">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition">Terms of Service</a>
+        </div>
       </div>
     </div>
-    <p class="text-center text-xs text-emerald-300 mt-6">© 2026 FreshAI Grocery. All rights reserved.</p>
   </footer>
 
-  <!-- Auth Modal -->
-  <div id="auth-modal" class="modal hidden">
-    <div class="bg-white rounded-2xl p-6 w-[360px] max-w-[92vw] shadow-2xl">
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div id="auth-modal" class="modal hidden" onclick="if(event.target === this) toggleSection('auth-modal')">
+    <div class="bg-white rounded-2xl p-6 w-[370px] max-w-[92vw] shadow-2xl">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-lg font-extrabold text-[#14532d]">Account</h3>
+        <div>
+          <h3 class="text-lg font-extrabold text-forest">Welcome to freshAI</h3>
+          <p class="text-xs text-slate-500">Sign in to manage cart, addresses & AI chat</p>
+        </div>
         <button onclick="toggleSection('auth-modal')"
-          class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
       </div>
       <div id="auth-status" class="auth-status hidden"></div>
-      <div class="space-y-2.5">
+      <div class="space-y-2.5 mt-3">
         <input id="auth-name" placeholder="Full Name (for Sign Up)"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#14532d]" />
-        <input id="auth-email" type="email" placeholder="Email"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#14532d]" />
+          class="w-full h-10 px-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-forest" />
+        <input id="auth-email" type="email" placeholder="Email address"
+          class="w-full h-10 px-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-forest" />
         <input id="auth-pass" type="password" placeholder="Password (min 6 chars)"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#14532d]" />
+          class="w-full h-10 px-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-forest" />
       </div>
       <div class="grid grid-cols-2 gap-2.5 mt-4">
         <button onclick="auth('signin')"
-          class="py-2.5 rounded-xl bg-[#14532d] text-white text-sm font-semibold hover:bg-emerald-800">Sign In</button>
+          class="h-10 rounded-full bg-forest hover:bg-forest-dark text-white text-sm font-bold transition">Sign
+          In</button>
         <button onclick="auth('signup')"
-          class="py-2.5 rounded-xl bg-lime-300 text-[#14532d] text-sm font-bold hover:bg-lime-400">Sign Up</button>
+          class="h-10 rounded-full bg-lime-brand hover:bg-lime-rich text-forest-dark text-sm font-extrabold transition">Sign
+          Up</button>
       </div>
       <div id="verify-actions" class="hidden flex flex-col gap-2 mt-3">
         <button onclick="resendVerification()"
-          class="py-2 rounded-xl border border-[#14532d] text-[#14532d] text-xs font-semibold">Resend Verification
-          Email</button>
-        <button onclick="refreshVerification()"
-          class="py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold">I've Verified — Continue</button>
+          class="h-9 rounded-full border border-forest text-forest text-xs font-bold hover:bg-emerald-50">Resend
+          Verification Email</button>
+        <button onclick="refreshVerification()" class="h-9 rounded-full bg-slate-900 text-white text-xs font-bold">I've
+          Verified — Continue</button>
       </div>
     </div>
   </div>
 
-  <!-- Cart & Delivery Drawer -->
-  <div id="cart-drawer" class="drawer hidden">
+  <!-- ==================== CART & DELIVERY DRAWER ==================== -->
+  <div id="cart-backdrop" class="hidden fixed inset-0 bg-slate-900/45 backdrop-blur-[2px] z-40"
+    onclick="closeCartDrawer()"></div>
+  <aside id="cart-drawer" class="drawer hidden">
     <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-      <h3 class="text-lg font-extrabold text-[#14532d]">Your Cart</h3>
-      <button onclick="toggleSection('cart-drawer')"
+      <h3 class="text-lg font-extrabold text-forest">Your Basket</h3>
+      <button onclick="closeCartDrawer()"
         class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
     </div>
-    <div id="cart-items" class="py-3 space-y-2"></div>
-    <div id="cart-summary" class="bg-emerald-50 rounded-xl p-3.5 text-sm space-y-1"></div>
+
+    <div id="delivery-progress-wrap" class="mt-3"></div>
+    <div id="cart-items" class="py-3 divide-y divide-slate-100"></div>
+    <div id="cart-summary" class="rounded-xl bg-[#eef7ec] p-4 text-sm space-y-1.5 mt-2"></div>
+
     <div class="mt-5 pt-4 border-t border-slate-100">
-      <h4 class="text-sm font-bold text-slate-800 mb-2">Delivery Address</h4>
-      <select id="address-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm mb-2"></select>
+      <h4 class="text-sm font-bold text-slate-900 mb-2">Delivery Address</h4>
+      <select id="address-select"
+        class="w-full h-10 px-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-forest mb-2"></select>
       <details class="text-xs text-slate-600">
-        <summary class="cursor-pointer font-semibold text-[#14532d] mb-2">+ Add New Address</summary>
-        <div class="space-y-2 mt-2">
-          <input id="addr-label" placeholder="Label (Home/Work)"
-            class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" />
+        <summary class="cursor-pointer font-bold text-forest hover:underline mb-2">+ Add New Address</summary>
+        <div class="space-y-2 mt-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <input id="addr-label" placeholder="Label (Home / Work)"
+            class="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs bg-white" />
           <input id="addr-street" placeholder="Street Address"
-            class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" />
-          <input id="addr-city" placeholder="City"
-            class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" />
-          <input id="addr-zip" placeholder="Postal Code"
-            class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" />
+            class="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs bg-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="addr-city" placeholder="City"
+              class="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs bg-white" />
+            <input id="addr-zip" placeholder="Postal Code"
+              class="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs bg-white" />
+          </div>
           <button onclick="saveAddress()"
-            class="w-full py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold">Save Address</button>
+            class="w-full h-9 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-forest transition">Save
+            Address</button>
         </div>
       </details>
+
       <button onclick="placeOrder()"
-        class="w-full mt-4 py-3 rounded-xl bg-[#14532d] text-white font-bold text-sm hover:bg-emerald-800 transition">
+        class="w-full mt-4 h-11 rounded-full bg-forest hover:bg-forest-dark text-white font-bold text-sm transition shadow-sm">
         Place Order
       </button>
     </div>
-  </div>
+  </aside>
 
-  <!-- Floating Chat Ball -->
-  <button id="chat-ball" class="chat-ball" onclick="openChatbot(event)" title="Open AI Shopping Assistant"
-    aria-label="Open AI Shopping Assistant">
-    <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+  <!-- ==================== FLOATING AI CHATBOT ==================== -->
+  <button id="chat-ball" class="chat-ball" onclick="openChatbot(event)" title="Open FreshAI Shopping Assistant"
+    aria-label="Open FreshAI Shopping Assistant">
+    <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
       <path d="M18 24 C18 18 46 18 46 24 L46 38 C46 44 36 44 30 44 L20 50 L22 42 C19 40 18 39 18 38 Z" fill="#ffffff" />
-      <circle cx="26" cy="31" r="2.6" fill="#14532d" />
-      <circle cx="32" cy="31" r="2.6" fill="#14532d" />
-      <circle cx="38" cy="31" r="2.6" fill="#14532d" />
+      <circle cx="26" cy="31" r="2.6" fill="#0E4D2C" />
+      <circle cx="32" cy="31" r="2.6" fill="#0E4D2C" />
+      <circle cx="38" cy="31" r="2.6" fill="#0E4D2C" />
     </svg>
   </button>
 
-  <!-- AI Shopping Chatbot -->
   <div id="chatbot-box" class="chatbot hidden">
-    <div class="bg-[#14532d] text-white px-4 py-3 flex items-center justify-between">
-      <span class="font-bold text-sm">FreshAI Shopping Assistant</span>
+    <div class="bg-forest text-white px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-lime-brand"></span>
+        <span class="font-bold text-sm">freshAI Shopping Assistant</span>
+      </div>
       <button onclick="closeChatbot()" class="text-emerald-200 hover:text-white text-sm font-bold">✕</button>
     </div>
     <div id="chat-messages" class="chat-messages">
@@ -379,11 +701,16 @@
     </div>
     <div class="flex border-t border-slate-100 p-2.5 gap-2 bg-white">
       <input id="chat-text" placeholder="Ask for groceries..." onkeypress="if(event.key==='Enter') sendChat()"
-        class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#14532d]" />
+        class="flex-1 h-9 px-3 rounded-full border border-slate-200 text-xs focus:outline-none focus:border-forest" />
       <button onclick="sendChat()"
-        class="px-4 py-2 rounded-xl bg-[#14532d] text-white text-sm font-semibold hover:bg-emerald-800">Send</button>
+        class="h-9 px-4 rounded-full bg-forest text-white text-xs font-bold hover:bg-forest-dark transition">
+        Send
+      </button>
     </div>
   </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script type="module" src="app.js"></script>
 </body>
