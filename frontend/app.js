@@ -564,6 +564,15 @@ function selectCategory(cat) {
   document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" });
 }
 
+function openOffer(title) {
+  activeCategory = "All";
+  basketViewAll = true;
+  renderSmartBasket();
+  showToast(`Showing ${title} deals!`);
+  document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" });
+}
+
+
 function toggleAllCategories() {
   selectCategory("All");
 }
@@ -620,6 +629,7 @@ window.toggleBasketViewAll = toggleBasketViewAll;
 window.toggleWishlist = toggleWishlist;
 window.selectCategory = selectCategory;
 window.toggleAllCategories = toggleAllCategories;
+window.openOffer = openOffer;
 
 loadProducts();
 

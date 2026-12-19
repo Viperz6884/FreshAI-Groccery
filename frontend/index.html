@@ -436,8 +436,160 @@
       </div>
     </section>
 
-    <!-- Placeholder anchor for Portion 3 (Featured & About coming next) -->
-    <div id="about"></div>
+    <!-- ==================== 7. TOP OFFERS ==================== -->
+    <section id="top-offers" class="max-w-[1440px] mx-auto px-5 sm:px-8 pb-12">
+      <h2 class="text-[26px] sm:text-[28px] font-bold text-slate-900 tracking-tight mb-6">
+        Top Offers
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Offer 1 -->
+        <button onclick="openOffer('Deals of the Week')"
+          class="group text-left rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-[0_2px_10px_rgba(15,23,42,0.05)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] hover:-translate-y-0.5 transition flex flex-col justify-between h-[230px]">
+          <div class="bg-[#D61F26] px-5 pt-14 pb-2.5">
+            <span class="block text-[20px] font-extrabold text-white tracking-tight leading-none">
+              DEALS OF
+            </span>
+          </div>
+          <div class="flex-1 bg-white px-5 pt-2.5 pb-4 flex flex-col justify-between border-l-4 border-[#D61F26]">
+            <span class="text-[20px] font-extrabold text-slate-900 tracking-tight leading-tight">
+              THE WEEK
+            </span>
+            <span class="text-[12.5px] font-medium text-slate-600 group-hover:text-[#D61F26] transition">
+              View offers ›
+            </span>
+          </div>
+        </button>
+
+        <!-- Offer 2 -->
+        <button onclick="openOffer('Big Pack Bigger Discounts')"
+          class="group text-left rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-[0_2px_10px_rgba(15,23,42,0.05)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] hover:-translate-y-0.5 transition flex flex-col justify-between h-[230px]">
+          <div class="bg-[#D61F26] px-5 pt-14 pb-2.5">
+            <span class="block text-[20px] font-extrabold text-white tracking-tight leading-none">
+              BIG PACK
+            </span>
+          </div>
+          <div class="flex-1 bg-white px-5 pt-2.5 pb-4 flex flex-col justify-between border-l-4 border-[#D61F26]">
+            <span class="text-[20px] font-extrabold text-slate-900 tracking-tight leading-tight">
+              BIGGER<br />DISCOUNTS
+            </span>
+            <span class="text-[12.5px] font-medium text-slate-600 group-hover:text-[#D61F26] transition">
+              View offers ›
+            </span>
+          </div>
+        </button>
+
+        <!-- Offer 3 -->
+        <button onclick="openOffer('Combos You Can\'t Miss')"
+          class="group text-left rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-[0_2px_10px_rgba(15,23,42,0.05)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] hover:-translate-y-0.5 transition flex flex-col justify-between h-[230px]">
+          <div class="bg-[#D61F26] px-5 pt-14 pb-2.5">
+            <span class="block text-[20px] font-extrabold text-white tracking-tight leading-none">
+              COMBOS
+            </span>
+          </div>
+          <div class="flex-1 bg-white px-5 pt-2.5 pb-4 flex flex-col justify-between border-l-4 border-[#D61F26]">
+            <span class="text-[20px] font-extrabold text-slate-900 tracking-tight leading-tight">
+              YOU<br />CAN'T MISS
+            </span>
+            <span class="text-[12.5px] font-medium text-slate-600 group-hover:text-[#D61F26] transition">
+              View offers ›
+            </span>
+          </div>
+        </button>
+
+        <!-- Offer 4 -->
+        <button onclick="openOffer('The ₹30 Corner')"
+          class="group text-left rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-[0_2px_10px_rgba(15,23,42,0.05)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.10)] hover:-translate-y-0.5 transition flex flex-col justify-between h-[230px]">
+          <div class="bg-[#D61F26] px-5 pt-14 pb-2.5">
+            <span class="block text-[20px] font-extrabold text-white tracking-tight leading-none">
+              THE
+            </span>
+          </div>
+          <div class="flex-1 bg-white px-5 pt-2.5 pb-4 flex flex-col justify-between border-l-4 border-[#D61F26]">
+            <span class="text-[20px] font-extrabold text-slate-900 tracking-tight leading-tight">
+              ₹30 CORNER
+            </span>
+            <span class="text-[12.5px] font-medium text-slate-600 group-hover:text-[#D61F26] transition">
+              View offers ›
+            </span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 8. FRUITS AND VEGETABLES ==================== -->
+    <section id="fruits-vegetables" class="max-w-[1440px] mx-auto px-5 sm:px-8 pb-12">
+      <h2 class="text-[26px] sm:text-[28px] font-bold text-slate-900 tracking-tight mb-6">
+        Fruits and Vegetables
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Card 1: Fresh Vegetables -->
+        <button onclick="selectCategory('Vegetables')"
+          class="group text-left rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-[0_2px_10px_rgba(15,23,42,0.04)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.09)] hover:-translate-y-0.5 transition flex flex-col">
+          <div class="h-[195px] w-full bg-[#F3F4F6] flex items-center justify-center p-4 overflow-hidden">
+            <img src="/images/fv_vegetables.webp" alt="Fresh Vegetables" loading="lazy" decoding="async"
+              class="max-h-[165px] w-auto object-contain group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="px-4 py-3.5 bg-white">
+            <p class="text-[15px] text-slate-600 font-medium">Fresh Vegetables</p>
+            <p
+              class="mt-1 pl-2.5 border-l-[3px] border-[#D61F26] text-[17px] font-extrabold text-slate-900 tracking-tight leading-none">
+              MIN 27% OFF
+            </p>
+          </div>
+        </button>
+
+        <!-- Card 2: Fresh Fruits -->
+        <button onclick="selectCategory('Fruits')"
+          class="group text-left rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-[0_2px_10px_rgba(15,23,42,0.04)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.09)] hover:-translate-y-0.5 transition flex flex-col">
+          <div class="h-[195px] w-full bg-[#F3F4F6] flex items-center justify-center p-4 overflow-hidden">
+            <img src="/images/fv_fruits.webp" alt="Fresh Fruits" loading="lazy" decoding="async"
+              class="max-h-[165px] w-auto object-contain group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="px-4 py-3.5 bg-white">
+            <p class="text-[15px] text-slate-600 font-medium">Fresh Fruits</p>
+            <p
+              class="mt-1 pl-2.5 border-l-[3px] border-[#D61F26] text-[17px] font-extrabold text-slate-900 tracking-tight leading-none">
+              MIN 27% OFF
+            </p>
+          </div>
+        </button>
+
+        <!-- Card 3: Cuts & Exotics -->
+        <button onclick="selectCategory('Fruits')"
+          class="group text-left rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-[0_2px_10px_rgba(15,23,42,0.04)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.09)] hover:-translate-y-0.5 transition flex flex-col">
+          <div class="h-[195px] w-full bg-[#F3F4F6] flex items-center justify-center p-4 overflow-hidden">
+            <img src="/images/fv_exotics.webp" alt="Cuts & Exotics" loading="lazy" decoding="async"
+              class="max-h-[165px] w-auto object-contain group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="px-4 py-3.5 bg-white">
+            <p class="text-[15px] text-slate-600 font-medium">Cuts &amp; Exotics</p>
+            <p
+              class="mt-1 pl-2.5 border-l-[3px] border-[#D61F26] text-[17px] font-extrabold text-slate-900 tracking-tight leading-none">
+              MIN 27% OFF
+            </p>
+          </div>
+        </button>
+
+        <!-- Card 4: Herbs & Seasonings -->
+        <button onclick="selectCategory('Vegetables')"
+          class="group text-left rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-[0_2px_10px_rgba(15,23,42,0.04)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.09)] hover:-translate-y-0.5 transition flex flex-col">
+          <div class="h-[195px] w-full bg-[#F3F4F6] flex items-center justify-center p-4 overflow-hidden">
+            <img src="/images/fv_herbs.webp" alt="Herbs & Seasonings" loading="lazy" decoding="async"
+              class="max-h-[165px] w-auto object-contain group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="px-4 py-3.5 bg-white">
+            <p class="text-[15px] text-slate-600 font-medium">Herbs &amp; Seasonings</p>
+            <p
+              class="mt-1 pl-2.5 border-l-[3px] border-[#D61F26] text-[17px] font-extrabold text-slate-900 tracking-tight leading-none">
+              MIN 27% OFF
+            </p>
+          </div>
+        </button>
+      </div>
+    </section>
+
   </main>
 
   <!-- ==================== AUTH MODAL ==================== -->
