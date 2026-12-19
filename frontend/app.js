@@ -431,6 +431,8 @@ function smartBasketCardHtml(p) {
           <img
             src="${escapeHtml(p.image_url || "")}"
             alt="${escapeHtml(p.name)}"
+            loading="lazy"
+            decoding="async"
             class="max-h-[155px] w-auto object-contain transition duration-300 hover:scale-105"
           />
 

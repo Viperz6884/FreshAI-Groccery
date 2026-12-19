@@ -26,6 +26,8 @@
     };
   </script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="image" href="/images/oldman.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="/images/hero_carrots.webp" fetchpriority="high" />
 </head>
 
 <body class="bg-white text-slate-900 font-sans antialiased">
@@ -35,7 +37,8 @@
     <div class="max-w-[1440px] mx-auto px-5 sm:px-8 h-[82px] flex items-center justify-between gap-4 lg:gap-6">
       <!-- Brand Logo -->
       <a href="#" class="flex items-center shrink-0">
-        <img src="/images/Logo.png" alt="Fresh Grocery" class="h-11 sm:h-12 w-auto object-contain mix-blend-multiply" />
+        <img src="/images/Logo.webp" alt="Fresh Grocery"
+          class="h-11 sm:h-12 w-auto object-contain mix-blend-multiply" />
       </a>
 
       <!-- Search Pill -->
@@ -175,7 +178,8 @@
         <div class="lg:col-span-4 xl:col-span-3 flex flex-col gap-4">
           <!-- Top Carrots Photo Card -->
           <div class="relative h-[245px] rounded-2xl overflow-hidden bg-[#ECEEF0]">
-            <img src="/images/hero_carrots.png" alt="Fresh organic carrots"
+            <!-- Left column carrots -->
+            <img src="/images/hero_carrots.webp" alt="Fresh organic carrots" fetchpriority="high" decoding="async"
               class="w-full h-full object-cover object-center hover:scale-105 transition duration-500" />
           </div>
 
@@ -215,8 +219,9 @@
         <!-- RIGHT COLUMN (~73%): FARMER HERO + LIGHT FROSTED GLASS PANEL -->
         <div
           class="lg:col-span-8 xl:col-span-9 relative rounded-2xl overflow-hidden min-h-[515px] bg-forest flex items-center justify-end p-5 sm:p-8">
-          <img src="/images/oldman.png" alt="Farmer holding fresh organic produce"
-            class="absolute inset-0 w-full h-full object-cover object-[22%_center]" />
+          <!-- Right column farmer -->
+          <img src="/images/oldman.webp" alt="Farmer holding fresh organic produce" fetchpriority="high"
+            decoding="async" class="absolute inset-0 w-full h-full object-cover object-[22%_center]" />
           <div class="absolute inset-0 bg-gradient-to-r from-black/5 via-transparent to-black/15"></div>
 
           <!-- Translucent Frosted Glass Panel -->
@@ -325,7 +330,7 @@
         <button onclick="selectCategory('Vegetables')"
           class="group rounded-2xl overflow-hidden text-left transition hover:-translate-y-1 hover:shadow-lg bg-[#EBF8EE] border border-transparent hover:border-[#C6EFCF]/50 flex flex-col justify-between h-[310px]">
           <div class="flex-1 flex items-center justify-center p-6">
-            <img src="/images/cat_vegetables.png" alt="Vegetables"
+            <img src="/images/cat_vegetables.webp" alt="Vegetables" loading="lazy" decoding="async"
               class="max-h-[160px] w-auto object-contain group-hover:scale-105 transition duration-300" />
           </div>
           <div
@@ -338,7 +343,7 @@
         <button onclick="selectCategory('Frozen')"
           class="group rounded-2xl overflow-hidden text-left transition hover:-translate-y-1 hover:shadow-lg bg-[#FCEBF1] border border-transparent hover:border-[#F9D6E3]/50 flex flex-col justify-between h-[310px]">
           <div class="flex-1 flex items-center justify-center p-6">
-            <img src="/images/cat_frozen.png" alt="Frozen Foods"
+            <img src="/images/cat_frozen.webp" alt="Frozen Foods" loading="lazy" decoding="async"
               class="max-h-[160px] w-auto object-contain group-hover:scale-105 transition duration-300" />
           </div>
           <div
@@ -351,7 +356,7 @@
         <button onclick="selectCategory('Bakery')"
           class="group rounded-2xl overflow-hidden text-left transition hover:-translate-y-1 hover:shadow-lg bg-[#FBF3E4] border border-transparent hover:border-[#F6E1C7]/50 flex flex-col justify-between h-[310px]">
           <div class="flex-1 flex items-center justify-center p-6">
-            <img src="/images/cat_bakery.png" alt="Bakery"
+            <img src="/images/cat_bakery.webp" alt="Bakery" loading="lazy" decoding="async"
               class="max-h-[160px] w-auto object-contain group-hover:scale-105 transition duration-300" />
           </div>
           <div
@@ -364,7 +369,7 @@
         <button onclick="selectCategory('Dairy')"
           class="group rounded-2xl overflow-hidden text-left transition hover:-translate-y-1 hover:shadow-lg bg-[#E9F5FD] border border-transparent hover:border-[#C8E6F8]/50 flex flex-col justify-between h-[310px]">
           <div class="flex-1 flex items-center justify-center p-6">
-            <img src="/images/cat_dairy.png" alt="Dairy"
+            <img src="/images/cat_dairy.webp" alt="Dairy" loading="lazy" decoding="async"
               class="max-h-[160px] w-auto object-contain group-hover:scale-105 transition duration-300" />
           </div>
           <div
@@ -377,7 +382,7 @@
         <button onclick="selectCategory('Meat & Seafood')"
           class="group rounded-2xl overflow-hidden text-left transition hover:-translate-y-1 hover:shadow-lg bg-[#E5F8F2] border border-transparent hover:border-[#BFEFE1]/50 flex flex-col justify-between h-[310px]">
           <div class="flex-1 flex items-center justify-center p-6">
-            <img src="/images/cat_meat.png" alt="Meat & Seafood"
+            <img src="/images/cat_meat.webp" alt="Meat & Seafood" loading="lazy" decoding="async"
               class="max-h-[160px] w-auto object-contain group-hover:scale-105 transition duration-300" />
           </div>
           <div
@@ -388,7 +393,7 @@
       </div>
     </section>
 
-        <!-- ==================== 6. MY SMART BASKET (BIGBASKET-STYLE GRID) ==================== -->
+    <!-- ==================== 6. MY SMART BASKET (BIGBASKET-STYLE GRID) ==================== -->
     <section id="featured" class="max-w-[1440px] mx-auto px-5 sm:px-8 pb-14">
       <div class="bg-[#F7F7F7] rounded-2xl p-6 sm:p-8 border border-slate-200/70">
         <!-- Section Header -->
@@ -403,28 +408,19 @@
           </div>
 
           <div class="flex items-center gap-3">
-            <button
-              id="basket-view-all-btn"
-              onclick="toggleBasketViewAll()"
-              class="text-[15px] font-semibold text-slate-800 underline underline-offset-4 hover:text-forest transition"
-            >
+            <button id="basket-view-all-btn" onclick="toggleBasketViewAll()"
+              class="text-[15px] font-semibold text-slate-800 underline underline-offset-4 hover:text-forest transition">
               View All
             </button>
             <div id="basket-nav-arrows" class="flex items-center gap-2 ml-2">
-              <button
-                onclick="slideBasket(-1)"
-                aria-label="Previous products"
-                class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-forest hover:text-forest flex items-center justify-center shadow-sm transition"
-              >
+              <button onclick="slideBasket(-1)" aria-label="Previous products"
+                class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-forest hover:text-forest flex items-center justify-center shadow-sm transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
-              <button
-                onclick="slideBasket(1)"
-                aria-label="Next products"
-                class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-forest hover:text-forest flex items-center justify-center shadow-sm transition"
-              >
+              <button onclick="slideBasket(1)" aria-label="Next products"
+                class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-forest hover:text-forest flex items-center justify-center shadow-sm transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
